@@ -1,4 +1,4 @@
-from shutil import copytree, ignore_patterns
+from shutil import copytree, ignore_patterns, copy2
 from datetime import datetime
 from filesize import Size
 from pathlib import Path
@@ -50,6 +50,24 @@ class Bak:
             input('Нажмите Enter для выхода...')
             exit(1)
 
+    def list_sub_folders(self, src_path):
+        # генератор для перебора подпапок
+        sub_dirs = (str(path) for path in Path(src_path).iterdir())  #if not path.is_file()
+        return sub_dirs
+
+    def copy_sub_folder(self):
+        #print(self.list_sub_folders(self.src))
+        it = self.list_sub_folders(self.src)
+        for src in it:
+            if not Path(src).is_file():
+                print(f"копируется папка: {src}")
+                copytree(src, self.dst+"\\"+src[len(self.src)+1:], ignore=ignore_patterns(*self.pattern), dirs_exist_ok=True)
+            else:
+                print(f"копируется файл: {src}")
+                copy2(src, self.dst+"\\"+src[len(self.src)+1:])
+                #copytree(src, self.dst+"\\"+src[len(self.src)+1:], ignore=ignore_patterns(*self.pattern), dirs_exist_ok=True)   
+
+
 
     def backup(self):
         # path = self.__file_read()
@@ -59,7 +77,8 @@ class Bak:
         #print(self.dst)
         #print(self.pattern)
         print("Копирование началось ...")
-        copytree(self.src, self.dst, ignore=ignore_patterns(*self.pattern), dirs_exist_ok=True)
+        self.copy_sub_folder()
+        #copytree(self.src, self.dst, ignore=ignore_patterns(*self.pattern), dirs_exist_ok=True)
         print("Копирование успешно завершено!")
         
 

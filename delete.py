@@ -15,10 +15,10 @@ class Delete:
         return dirs
     
     
-    def dir_list_2(self):
-        # добавление папок по дате, если созданы больше x дней(для теста)
-        dirs = [str(path)[len(str(self.path))+1:] for path in Path(self.path).iterdir() if self.__dir_time_delta(path) > self.days]
-        return dirs
+    # def dir_list_2(self):
+    #     # добавление папок по дате, если созданы больше x дней(для теста)
+    #     dirs = [str(path)[len(str(self.path))+1:] for path in Path(self.path).iterdir() if self.__dir_time_delta(path) > self.days]
+    #     return dirs
 
     
     def dir_delete(self):

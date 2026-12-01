@@ -38,4 +38,32 @@ import time
 # dir_delta = (time.time() - dir_timestamp) #// (60 * 60 * 24) 
 # print(dir_delta)
 # print(dir_delta // (60 * 60 * 24) )
-rmtree(Path('test4'))
+# rmtree(Path('test4'))
+
+def dir_list_2():
+    # добавление папок по дате, если созданы больше x дней(для теста)
+    dirs = (str(path) for path in Path("D:\\DISTRIB").iterdir()) #D:\\Python\\backups\\test3
+    return dirs
+
+it = dir_list_2()
+print(it.__sizeof__())
+# for i in it:
+#     print(i)
+
+def dir_list_3():
+    # добавление папок по дате, если созданы больше x дней(для теста)
+    dirs = [str(path) for path in Path("D:\\DISTRIB").iterdir()] #D:\\Python\\backups\\test3
+    return dirs  
+
+it2 = dir_list_3()
+print(it2.__sizeof__())
+
+# for dir in self.dir_list():
+#                 #############
+#                 # замена прав у папок и файлов на полные во избежание ошибки PermissionError: [WinError 5] Отказано в доступе
+#     dir = Path(dir)
+#     for item in dir.rglob('*'):
+
+#                 ##############
+#         copytree(self.src, self.dst, ignore=ignore_patterns(*self.pattern), dirs_exist_ok=True)
+#         print(f'Скопирована папка - {dir}')
