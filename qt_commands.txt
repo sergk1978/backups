@@ -1,0 +1,6 @@
+pip install pyqt6 
+pip install pyqt6-tools
+
+\venv\Lib\site-packages\qt6_applications\Qt\bin\designer.exe
+
+python -m PyQt6.uic.pyuic form_settings.ui -o form_settings.py

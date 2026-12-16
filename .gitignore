@@ -12,3 +12,4 @@ obmen_copy.spec
 backup_copy.spec
 test*/
 test.py
+arhivator.py
