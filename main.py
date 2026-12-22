@@ -5,7 +5,7 @@ from backup import Bak
 
 if __name__ == '__main__':
     start = datetime.now()    # старт программы
-    bak = Bak('path.txt')
+    bak = Bak('path.ini')
     bak.d.dir_delete()        # удаление папок в хранилище по истечении x дней
     bak.create_folder()       # создание папки с датой
     bak.backup()              # копирование с диска на диск

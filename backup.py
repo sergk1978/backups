@@ -7,7 +7,7 @@ from delete import Delete
 
 class Bak:
     def __init__(self, path):   
-        self.path = path                                       # 'path.txt'
+        self.path = path                                       # 'path.ini'
         self.src, self.dst, self.pattern, self.delet = self.__file_read()
         self.src = self.src.strip('\n').strip()
         self.dst = self.dst.strip()
@@ -24,12 +24,12 @@ class Bak:
             with open(self.path, 'r', encoding='utf-8') as file:
                 lines = file.readlines()
                 if len(lines)<4:
-                    print("в файле path.txt проверьте наличие путей источника и назначения!, паттерна исключения каталогов(файлов), временной период для удаления папок")
+                    print("в файле path.ini проверьте наличие путей источника и назначения!, паттерна исключения каталогов(файлов), временной период для удаления папок")
                     input('Нажмите Enter для выхода...')
                     exit(1)
                 return lines
         else:
-            print("Отсутствует файл: path.txt")
+            print("Отсутствует файл: path.ini")
             input('Нажмите Enter для выхода...')
             exit(1)
 
