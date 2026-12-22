@@ -1,0 +1,2 @@
+pyinstaller --onefile --name='backup' main.py
+pyinstaller --noconsole --onefile --name='settings' grafika.py
